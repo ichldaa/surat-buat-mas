@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Untuk Mas Tersayang ❤️</title>
+
+<!-- ============================================================
+     GOOGLE FONTS
+     Great Vibes  -> judul (cursive elegan)
+     Caveat       -> isi surat (tulisan tangan)
+============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   ROOT VARIABLES — palet warna & timing kurva animasi
+================================================================ */
+:root{
+  --bg-1:#fdecec;
+  --bg-2:#fff7f7;
+  --bg-3:#ffeaea;
+  --paper:#fffdfb;
+  --envelope:#f3e0c9;
+  --envelope-dark:#e8cba9;
+  --envelope-flap:#f7e6d0;
+  --ink:#6b4a4a;
+  --ink-soft:#8a6a6a;
+  --accent:#e39aa0;
+  --accent-deep:#c96b78;
+  --gold:#d9b98a;
+  --ease-premium: cubic-bezier(.22,.9,.32,1.02);
+  --ease-soft: cubic-bezier(.45,.05,.15,1);
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{
+  margin:0; padding:0; width:100%; height:100%;
+  overflow-x:hidden;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg-2);
+}
+
+/* ================================================================
+   BACKGROUND — gradasi pastel + bokeh + fade-in halaman
+================================================================ */
+.page{
+  position:relative;
+  min-height:100vh;
+  min-height:100dvh;
+  width:100%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 20% 20%, var(--bg-3) 0%, transparent 55%),
+    radial-gradient(circle at 85% 80%, var(--bg-1) 0%, transparent 55%),
+    linear-gradient(160deg, var(--bg-2) 0%, var(--bg-1) 55%, var(--bg-3) 100%);
+  opacity:0;
+  animation: bgFadeIn 1.8s var(--ease-soft) forwards;
+}
+@keyframes bgFadeIn{ to{ opacity:1; } }
+
+/* bokeh blur lembut */
+.bokeh{
+  position:absolute; border-radius:50%;
+  filter:blur(18px);
+  opacity:.5;
+  pointer-events:none;
+  animation: floatSlow 9s ease-in-out infinite;
+}
+.bokeh.b1{ width:160px; height:160px; background:#ffd7d7; top:8%; left:10%; animation-delay:0s;}
+.bokeh.b2{ width:110px; height:110px; background:#ffe2c9; top:70%; left:78%; animation-delay:1.2s;}
+.bokeh.b3{ width:90px;  height:90px;  background:#ffc9d6; top:15%; left:82%; animation-delay:2.4s;}
+.bokeh.b4{ width:130px; height:130px; background:#fff0e6; top:78%; left:15%; animation-delay:3.1s;}
+.bokeh.b5{ width:70px;  height:70px;  background:#ffd9e6; top:45%; left:5%;  animation-delay:1.7s;}
+.bokeh.b6{ width:80px;  height:80px;  background:#ffe6ef; top:38%; left:90%; animation-delay:.6s;}
+@keyframes floatSlow{
+  0%,100%{ transform:translateY(0) translateX(0); }
+  50%{ transform:translateY(-22px) translateX(10px); }
+}
+
+/* dekorasi bunga & daun kecil (dibuat murni CSS, sangat ringan) */
+.deco{
+  position:absolute;
+  opacity:.35;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 4px rgba(180,120,120,.15));
+}
+.deco svg{ width:100%; height:100%; display:block; }
+.deco.d1{ width:46px; top:6%;  left:6%;  animation:sway 7s ease-in-out infinite; }
+.deco.d2{ width:34px; top:80%; left:9%;  animation:sway 8s ease-in-out infinite 1s; }
+.deco.d3{ width:40px; top:12%; left:88%; animation:sway 6.5s ease-in-out infinite .5s; }
+.deco.d4{ width:30px; top:82%; left:86%; animation:sway 7.5s ease-in-out infinite 2s; }
+@keyframes sway{
+  0%,100%{ transform:rotate(-6deg) translateY(0); }
+  50%{ transform:rotate(6deg) translateY(-8px); }
+}
+
+/* hati transparan mengambang di background */
+.ghost-heart{
+  position:absolute;
+  color:rgba(230,150,160,.18);
+  font-size:38px;
+  pointer-events:none;
+  animation:ghostFloat 10s ease-in-out infinite;
+}
+@keyframes ghostFloat{
+  0%,100%{ transform:translateY(0) scale(1); }
+  50%{ transform:translateY(-30px) scale(1.15); }
+}
+
+/* ================================================================
+   STAGE — wadah tempat amplop & surat berpindah posisi
+================================================================ */
+.stage{
+  position:relative;
+  width:min(92vw, 420px);
+  height:min(78vh, 620px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:1400px;
+}
+
+/* ================================================================
+   AMPLOP (ENVELOPE)
+================================================================ */
+.envelope-wrap{
+  position:absolute;
+  width:min(78vw, 300px);
+  height:calc(min(78vw, 300px) * 0.66);
+  opacity:0;
+  transform:scale(.6) translateY(40px);
+  animation: envelopeAppear 1.1s var(--ease-premium) forwards;
+  animation-delay:.4s;
+  cursor:pointer;
+  transition: transform .35s var(--ease-soft);
+}
+.envelope-wrap.opened{ cursor:default; }
+.envelope-wrap:not(.opened):hover{ transform: scale(1.03); }
+
+@keyframes envelopeAppear{
+  0%{ opacity:0; transform:scale(.6) translateY(40px); }
+  60%{ opacity:1; }
+  100%{ opacity:1; transform:scale(1) translateY(0); }
+}
+
+/* amplop membesar sedikit setelah muncul, lalu siap dibuka */
+.envelope-wrap.grown{
+  animation: envelopeGrow 1s var(--ease-premium) forwards;
+}
+@keyframes envelopeGrow{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.07); }
+  100%{ transform:scale(1.02); }
+}
+
+.envelope-body{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(160deg, var(--envelope) 0%, var(--envelope-dark) 100%);
+  border-radius:10px;
+  box-shadow:
+    0 18px 40px -12px rgba(150,90,90,.35),
+    0 4px 10px rgba(150,90,90,.15),
+    inset 0 0 0 1px rgba(255,255,255,.25);
+  overflow:hidden;
+}
+/* tekstur kertas amplop halus */
+.envelope-body::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 2px, transparent 2px 6px);
+  mix-blend-mode:overlay;
+}
+
+.envelope-bottom-flap{
+  position:absolute;
+  bottom:0; left:0; right:0; height:70%;
+  background: linear-gradient(180deg, var(--envelope) 0%, #ecd3b3 100%);
+  clip-path: polygon(0 100%, 100% 100%, 100% 20%, 50% 55%, 0 20%);
+  z-index:2;
+}
+.envelope-side-left, .envelope-side-right{
+  position:absolute; top:0; bottom:0; width:52%;
+  background:linear-gradient(180deg, rgba(255,255,255,.18), transparent 60%);
+  z-index:1;
+}
+.envelope-side-left{ left:0; clip-path:polygon(0 0,50% 50%,0 100%); }
+.envelope-side-right{ right:0; clip-path:polygon(100% 0,50% 50%,100% 100%); }
+
+/* penutup amplop (flap atas) — membuka seperti pintu ke atas */
+.envelope-flap{
+  position:absolute;
+  top:0; left:0; right:0;
+  height:62%;
+  background: linear-gradient(180deg, var(--envelope-flap) 0%, var(--envelope) 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin:top center;
+  transform: rotateX(0deg);
+  z-index:5;
+  box-shadow:0 2px 6px rgba(150,90,90,.15);
+  transition: transform 1.1s var(--ease-premium);
+}
+.envelope-wrap.opened .envelope-flap{
+  transform: rotateX(178deg);
+  z-index:1;
+}
+
+/* segel hati kecil di tengah flap */
+.envelope-seal{
+  position:absolute;
+  top:38%; left:50%;
+  transform:translate(-50%,-50%);
+  width:34px; height:34px;
+  background: radial-gradient(circle at 35% 30%, var(--accent) 0%, var(--accent-deep) 70%);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 3px 8px rgba(180,80,90,.4), inset 0 1px 2px rgba(255,255,255,.4);
+  z-index:6;
+  transition: opacity .5s ease, transform .5s ease;
+}
+.envelope-seal svg{ width:16px; height:16px; fill:#fff7f2; }
+.envelope-wrap.opened .envelope-seal{ opacity:0; transform:translate(-50%,-50%) scale(.4); }
+
+/* ================================================================
+   SURAT (LETTER)
+================================================================ */
+.letter{
+  position:absolute;
+  width:min(80vw, 320px);
+  max-height:min(70vh, 560px);
+  background: var(--paper);
+  border-radius:14px;
+  padding:34px 26px 30px;
+  box-shadow:
+    0 30px 60px -18px rgba(150,90,90,.4),
+    0 10px 24px -8px rgba(150,90,90,.25);
+  opacity:0;
+  transform: translateY(20px) scale(.92);
+  z-index:3;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  transition: transform .35s var(--ease-soft), box-shadow .35s var(--ease-soft);
+  background-image:
+    repeating-linear-gradient(180deg, rgba(210,180,160,.05) 0px, transparent 1px 26px);
+}
+.letter::-webkit-scrollbar{ width:5px; }
+.letter::-webkit-scrollbar-thumb{ background:var(--accent); border-radius:4px; }
+
+.letter.rising{
+  animation: letterRise 1.4s var(--ease-premium) forwards;
+}
+@keyframes letterRise{
+  0%{ opacity:0; transform:translateY(60px) scale(.85); }
+  55%{ opacity:1; }
+  100%{ opacity:1; transform:translateY(-38px) scale(1); }
+}
+
+.letter.interactive:hover{
+  transform: translateY(-38px) scale(1.02);
+  box-shadow:
+    0 40px 70px -16px rgba(150,90,90,.48),
+    0 14px 30px -6px rgba(150,90,90,.3);
+  cursor:pointer;
+}
+.letter.interactive:active{
+  transform: translateY(-38px) scale(.99);
+}
+
+.letter-title{
+  font-family:'Great Vibes', cursive;
+  font-size:clamp(28px, 7vw, 36px);
+  color:var(--accent-deep);
+  text-align:center;
+  margin:0 0 18px;
+  opacity:0;
+}
+.letter-body{
+  font-family:'Caveat', cursive;
+  font-size:clamp(17px, 4.4vw, 20px);
+  line-height:1.55;
+  color:var(--ink);
+}
+.letter-body p{
+  margin:0 0 14px;
+  opacity:0;
+}
+.letter-signature{
+  font-family:'Great Vibes', cursive;
+  font-size:26px;
+  color:var(--accent-deep);
+  text-align:right;
+  margin-top:10px;
+  opacity:0;
+}
+
+/* kursor mengetik berkedip di akhir baris aktif */
+.typing-cursor{
+  display:inline-block;
+  width:2px; height:1em;
+  background:var(--accent-deep);
+  margin-left:2px;
+  vertical-align:middle;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+
+/* ================================================================
+   EFEK SETELAH SURAT SELESAI: hati beterbangan, sparkle, glow
+================================================================ */
+.glow-behind{
+  position:absolute;
+  width:120%; height:120%;
+  top:-10%; left:-10%;
+  background: radial-gradient(circle, rgba(255,214,214,.5) 0%, transparent 65%);
+  z-index:0;
+  opacity:0;
+  transition:opacity 1.5s ease;
+  pointer-events:none;
+}
+.glow-behind.show{ opacity:1; }
+
+.floating-heart{
+  position:fixed;
+  bottom:-40px;
+  font-size:18px;
+  color:var(--accent);
+  pointer-events:none;
+  z-index:50;
+  animation: fly 4.5s linear forwards;
+  opacity:.85;
+}
+@keyframes fly{
+  0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+  10%{ opacity:.9; }
+  100%{ transform:translateY(-100vh) translateX(var(--drift,20px)) rotate(25deg); opacity:0; }
+}
+
+.sparkle{
+  position:fixed;
+  width:6px; height:6px;
+  border-radius:50%;
+  background:#fff2d9;
+  box-shadow:0 0 8px 2px rgba(255,220,160,.9);
+  pointer-events:none;
+  z-index:50;
+  animation: sparkleFade 1.6s ease-out forwards;
+}
+@keyframes sparkleFade{
+  0%{ transform:scale(0); opacity:1; }
+  40%{ transform:scale(1); opacity:1; }
+  100%{ transform:scale(0); opacity:0; }
+}
+
+/* ================================================================
+   TOMBOL MUSIK
+================================================================ */
+.music-btn{
+  position:fixed;
+  bottom:22px; right:22px;
+  width:52px; height:52px;
+  border-radius:50%;
+  background: linear-gradient(160deg, #fff, #ffe9ec);
+  border:none;
+  box-shadow:0 8px 20px rgba(190,110,120,.35);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  cursor:pointer;
+  z-index:100;
+  transition: transform .3s var(--ease-soft);
+  opacity:0;
+  animation: btnAppear .8s var(--ease-premium) forwards;
+  animation-delay:1.6s;
+}
+.music-btn:active{ transform:scale(.9); }
+.music-btn.playing{ animation: pulseBtn 1.4s ease-in-out infinite; }
+@keyframes btnAppear{ from{ opacity:0; transform:scale(.5);} to{ opacity:1; transform:scale(1);} }
+@keyframes pulseBtn{
+  0%,100%{ box-shadow:0 8px 20px rgba(190,110,120,.35); }
+  50%{ box-shadow:0 8px 26px rgba(190,110,120,.6), 0 0 0 8px rgba(230,150,160,.15); }
+}
+
+/* petunjuk kecil "ketuk amplop" */
+.hint{
+  position:absolute;
+  bottom:-46px;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Poppins',sans-serif;
+  font-size:12px;
+  letter-spacing:.5px;
+  color:var(--ink-soft);
+  opacity:0;
+  animation: hintAppear 1s ease forwards;
+  animation-delay:1.9s;
+  white-space:nowrap;
+}
+@keyframes hintAppear{
+  0%{ opacity:0; transform:translateX(-50%) translateY(4px);}
+  100%{ opacity:.75; transform:translateX(-50%) translateY(0);}
+}
+.hint.hide{ opacity:0 !important; transition:opacity .4s ease; }
+
+/* ================================================================
+   RESPONSIVE FINE-TUNING
+================================================================ */
+@media (max-width:380px){
+  .letter{ padding:26px 18px 22px; }
+}
+@media (min-width:900px){
+  .stage{ height:min(80vh,680px); }
+  .letter{ padding:44px 40px 38px; }
+}
+
+/* hormati preferensi reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="page" id="page">
+
+  <!-- bokeh & dekorasi lembut -->
+  <div class="bokeh b1"></div>
+  <div class="bokeh b2"></div>
+  <div class="bokeh b3"></div>
+  <div class="bokeh b4"></div>
+  <div class="bokeh b5"></div>
+  <div class="bokeh b6"></div>
+
+  <div class="ghost-heart" style="top:14%; left:14%;">❤</div>
+  <div class="ghost-heart" style="top:70%; left:82%; animation-delay:2s;">❤</div>
+  <div class="ghost-heart" style="top:82%; left:20%; animation-delay:4s; font-size:26px;">❤</div>
+
+  <!-- daun kecil dekoratif (SVG ringan) -->
+  <div class="deco d1"><svg viewBox="0 0 40 40"><path d="M20 2C10 10 6 22 20 38C34 22 30 10 20 2Z" fill="#e7a9ae"/></svg></div>
+  <div class="deco d2"><svg viewBox="0 0 40 40"><path d="M20 2C10 10 6 22 20 38C34 22 30 10 20 2Z" fill="#d9b98a"/></svg></div>
+  <div class="deco d3"><svg viewBox="0 0 40 40"><path d="M20 2C10 10 6 22 20 38C34 22 30 10 20 2Z" fill="#e7a9ae"/></svg></div>
+  <div class="deco d4"><svg viewBox="0 0 40 40"><path d="M20 2C10 10 6 22 20 38C34 22 30 10 20 2Z" fill="#d9b98a"/></svg></div>
+
+  <div class="stage" id="stage">
+
+    <div class="glow-behind" id="glowBehind"></div>
+
+    <!-- AMPLOP -->
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope-body">
+        <div class="envelope-side-left"></div>
+        <div class="envelope-side-right"></div>
+        <div class="envelope-bottom-flap"></div>
+        <div class="envelope-flap" id="envelopeFlap">
+          <div class="envelope-seal" id="envelopeSeal">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.2C.4 8.6 2 5 5.6 5c2 0 3.4 1 4.4 2.4C11 6 12.4 5 14.4 5 18 5 19.6 8.6 22 11.8 19.5 16.3 12 21 12 21z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="hint" id="hint">ketuk amplopnya, Sayang</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- TOMBOL MUSIK -->
+<button class="music-btn" id="musicBtn" aria-label="Putar musik">❤️</button>
+<audio id="bgAudio" loop preload="none">
+  <!-- Placeholder audio — ganti src di bawah dengan file lagu romantis pilihanmu -->
+  <source src="lagu-romantis.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ================================================================
+   STATE & ELEMENTS
+================================================================ */
+const envelopeWrap = document.getElementById('envelopeWrap');
+const envelopeFlap = document.getElementById('envelopeFlap');
+const stage = document.getElementById('stage');
+const glowBehind = document.getElementById('glowBehind');
+const hint = document.getElementById('hint');
+const musicBtn = document.getElementById('musicBtn');
+const bgAudio = document.getElementById('bgAudio');
+
+let opened = false;
+let letterEl = null;
+
+/* Isi surat dipecah per paragraf agar bisa muncul satu per satu */
+const letterParagraphs = [
+`Mas sayang,`,
+`Kalau hari ini terasa begitu berat, tidak apa-apa. Aku tahu akhir-akhir ini pikiran Mas sedang penuh dan banyak hal yang harus dipikirkan. Mungkin lelahnya bukan hanya di badan, tapi juga di hati dan kepala. Aku mungkin tidak bisa menggantikan semua beban itu, tapi izinkan aku menemani Mas melewatinya.`,
+`Mas tidak harus selalu terlihat kuat di depan semua orang. Di hadapanku, Mas boleh lelah, boleh diam, boleh mengeluh, bahkan kalau ingin menangis pun tidak apa-apa. Aku akan tetap di sini, mendengarkan tanpa menghakimi, menemani tanpa pergi.`,
+`Terima kasih karena selama ini Mas sudah berjuang begitu keras. Aku tahu semua yang Mas lakukan adalah demi masa depan yang lebih baik. Walaupun jalannya terasa berat, aku percaya suatu hari nanti semua usaha Mas akan terbayar dengan kebahagiaan yang pantas Mas dapatkan.`,
+`Kalau hari ini belum berjalan sesuai harapan, jangan menyerah ya, Sayang. Istirahatlah sebentar kalau memang lelah, tapi jangan pernah berhenti melangkah. Sedikit demi sedikit, kita akan sampai di tujuan yang kita impikan bersama.`,
+`Aku ingin Mas selalu ingat satu hal...`,
+`Mas tidak pernah sendirian.`,
+`Selama masih ada aku, akan selalu ada seseorang yang mendoakan kesehatan Mas, kebahagiaan Mas, rezeki Mas, dan ketenangan hati Mas setiap hari.`,
+`Aku bangga sekali punya Mas.`,
+`Bangga dengan semua perjuangan yang mungkin tidak semua orang lihat.`,
+`Bangga karena Mas tetap bertahan sejauh ini.`,
+`Semoga setelah membaca surat kecil ini, hati Mas terasa sedikit lebih ringan.`,
+`Aku mungkin tidak bisa menyelesaikan semua masalah Mas.`,
+`Tapi aku berharap surat ini bisa menjadi pelukan kecil yang menemani hari Mas.`,
+`Aku sayang Mas, lebih dari yang bisa dijelaskan oleh kata-kata.`,
+`Terus semangat ya, cintaku.`,
+`Aku percaya Mas pasti bisa melewati semua ini, karena Mas adalah orang yang kuat, baik, dan selalu berusaha memberikan yang terbaik. Jangan biarkan satu hari yang berat membuat Mas lupa betapa berharganya diri Mas.`,
+`Aku akan selalu ada di samping Mas, mendukung setiap langkah, mendoakan setiap usaha, dan mencintai Mas tanpa syarat. Kita akan melewati semuanya bersama-sama, satu langkah kecil setiap harinya.`,
+`Terima kasih sudah bertahan sejauh ini, Sayang.`,
+`Peluk hangat dariku untuk Mas.`,
+`Aku mencintai Mas, hari ini, besok, dan seterusnya.`,
+`❤️`
+];
+
+/* ================================================================
+   BUKA AMPLOP — urutan animasi utama
+================================================================ */
+envelopeWrap.addEventListener('click', () => {
+  if (opened) return;
+  opened = true;
+  hint.classList.add('hide');
+
+  // 1. amplop sedikit membesar sesaat sebelum terbuka
+  envelopeWrap.classList.add('grown');
+
+  setTimeout(() => {
+    // 2. penutup amplop terbuka perlahan
+    envelopeWrap.classList.add('opened');
+
+    // 3. surat mulai keluar & naik ke tengah layar
+    setTimeout(createLetter, 650);
+  }, 500);
+});
+
+function createLetter(){
+  letterEl = document.createElement('div');
+  letterEl.className = 'letter rising';
+  letterEl.innerHTML = `
+    <div class="letter-title" id="letterTitle">Untuk Mas Tersayang ❤️</div>
+    <div class="letter-body" id="letterBody"></div>
+  `;
+  stage.appendChild(letterEl);
+
+  // judul muncul saat surat berhenti naik
+  const title = letterEl.querySelector('#letterTitle');
+  setTimeout(() => {
+    title.style.transition = 'opacity 1s var(--ease-soft), transform 1s var(--ease-soft)';
+    title.style.opacity = '1';
+  }, 1300);
+
+  // setelah surat berhenti di tengah, isi muncul satu per satu
+  setTimeout(() => {
+    typeParagraphs();
+  }, 1650);
+}
+
+/* Menampilkan tiap paragraf seperti sedang "diketik" muncul satu per satu */
+function typeParagraphs(){
+  const body = letterEl.querySelector('#letterBody');
+  let index = 0;
+
+  function revealNext(){
+    if (index >= letterParagraphs.length){
+      // paragraf terakhir + tanda tangan
+      const sig = document.createElement('div');
+      sig.className = 'letter-signature';
+      sig.innerHTML = 'Selalu milikmu,<br>Ichaa';
+      letterEl.appendChild(sig);
+      requestAnimationFrame(() => {
+        sig.style.transition = 'opacity 1s var(--ease-soft)';
+        sig.style.opacity = '1';
+      });
+
+      // interaksi hover/klik surat diaktifkan setelah selesai
+      letterEl.classList.add('interactive');
+
+      // efek finale: glow, hati, sparkle
+      setTimeout(finaleEffects, 500);
+      return;
+    }
+
+    const p = document.createElement('p');
+    p.textContent = letterParagraphs[index];
+    body.appendChild(p);
+
+    requestAnimationFrame(() => {
+      p.style.transition = 'opacity .6s var(--ease-soft), transform .6s var(--ease-soft)';
+      p.style.transform = 'translateY(0)';
+      p.style.opacity = '1';
+    });
+
+    // auto-scroll mengikuti paragraf baru
+    letterEl.scrollTop = letterEl.scrollHeight;
+
+    index++;
+    // kecepatan "mengetik" menyesuaikan panjang paragraf
+    const delay = Math.min(900, 260 + letterParagraphs[index-1].length * 4);
+    setTimeout(revealNext, delay);
+  }
+  revealNext();
+}
+
+/* ================================================================
+   EFEK FINALE — glow lembut, hati beterbangan, sparkle
+================================================================ */
+function finaleEffects(){
+  glowBehind.classList.add('show');
+
+  // hati beterbangan berkala
+  let heartCount = 0;
+  const heartInterval = setInterval(() => {
+    spawnHeart();
+    heartCount++;
+    if (heartCount > 40) clearInterval(heartInterval);
+  }, 550);
+
+  // sparkle kecil di sekitar surat
+  let sparkleCount = 0;
+  const sparkleInterval = setInterval(() => {
+    spawnSparkle();
+    sparkleCount++;
+    if (sparkleCount > 60) clearInterval(sparkleInterval);
+  }, 700);
+}
+
+function spawnHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'floating-heart';
+  heart.textContent = ['❤','💗','💕'][Math.floor(Math.random()*3)];
+  const startX = Math.random() * window.innerWidth;
+  heart.style.left = startX + 'px';
+  heart.style.setProperty('--drift', (Math.random()*80 - 40) + 'px');
+  heart.style.fontSize = (14 + Math.random()*14) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4600);
+}
+
+function spawnSparkle(){
+  if (!letterEl) return;
+  const rect = letterEl.getBoundingClientRect();
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+  const x = rect.left + Math.random()*rect.width;
+  const y = rect.top + Math.random()*rect.height;
+  sparkle.style.left = x + 'px';
+  sparkle.style.top = y + 'px';
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 1700);
+}
+
+/* ================================================================
+   MOUSE PARALLAX HALUS pada amplop / surat
+================================================================ */
+let parallaxRAF = null;
+document.addEventListener('mousemove', (e) => {
+  if (parallaxRAF) cancelAnimationFrame(parallaxRAF);
+  parallaxRAF = requestAnimationFrame(() => {
+    const relX = (e.clientX / window.innerWidth - 0.5) * 2;
+    const relY = (e.clientY / window.innerHeight - 0.5) * 2;
+    const moveX = relX * 6;
+    const moveY = relY * 6;
+
+    if (!opened){
+      envelopeWrap.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    } else if (letterEl){
+      const base = letterEl.classList.contains('rising') ? '' : '';
+      letterEl.style.transform = `translateY(-38px) translate(${moveX}px, ${moveY}px)`;
+    }
+  });
+});
+
+/* ================================================================
+   TOMBOL MUSIK
+================================================================ */
+let isPlaying = false;
+musicBtn.addEventListener('click', () => {
+  if (!isPlaying){
+    bgAudio.play().catch(() => {
+      // jika file audio belum tersedia, animasi tombol tetap berjalan
+      console.log('Audio belum tersedia — ganti src pada tag <audio> dengan file lagu romantismu.');
+    });
+    musicBtn.classList.add('playing');
+    musicBtn.textContent = '🎵';
+    isPlaying = true;
+  } else {
+    bgAudio.pause();
+    musicBtn.classList.remove('playing');
+    musicBtn.textContent = '❤️';
+    isPlaying = false;
+  }
+});
+</script>
+
+</body>
+</html>
